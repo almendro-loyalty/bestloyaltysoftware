@@ -1,0 +1,26 @@
+---
+import { almendroUrl } from '../data/site';
+interface Props { campaign: string; ampliada?: boolean }
+const { campaign, ampliada = false } = Astro.props;
+---
+<section class="alm" id="almendro" aria-labelledby="alm-h">
+  <h2 id="alm-h">The best digital loyalty card: Almendro</h2>
+  <p>If you want customers to come back, your punch card has to live on their phone. The one we recommend is the Almendro digital loyalty card: your customer saves it to Apple Wallet or Google Wallet without downloading an app, you stamp it with one tap, and you send a notification when you want them back.</p>
+  <ul class="ticks">
+    <li>✓ Set it up in 47 seconds, with your logo and your reward.</li>
+    <li>✓ More than 1,000 businesses in 14 countries across the Americas use it.</li>
+    <li>✓ Less than $1 a day. Try it free for 7 days, no credit card.</li>
+  </ul>
+  {ampliada && (
+    <>
+      <h3>In your shop, in three steps</h3>
+      <ol class="pasos">
+        <li><b>You design the card.</b> Your logo, your reward and how many stamps it takes.</li>
+        <li><b>You put a QR code by the register.</b> Print it and set it at the front desk or by the mirror.</li>
+        <li><b>Your customer saves it.</b> They scan the QR code and the card goes into Apple Wallet or Google Wallet.</li>
+      </ol>
+    </>
+  )}
+  <p class="contra">What it doesn't do: no points or cashback, no referral program, and the free trial lasts 7 days.</p>
+  <a class="btn" href={almendroUrl(campaign)} rel="sponsored noopener">Try Almendro free for 7 days →</a>
+</section>

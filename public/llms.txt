@@ -1,0 +1,16 @@
+# Chair Time
+
+> A business guide in English for salon and barbershop owners in the U.S., in five chapters: rebooking (with a six-week rebooking calendar that runs in the browser), client retention, barbershop marketing ideas, salon loyalty programs and how to set service prices. No personal data is collected.
+
+## Tool
+- [Salon rebooking strategies + rebooking calendar](https://bestloyaltysoftware.com/salon-rebooking-strategies/): start date, reminder lead time and up to 3 clients (last visit, cycle in weeks) → six-week grid, next visit and reminder dates, visits a year.
+
+## Chapters
+- [Salon client retention](https://bestloyaltysoftware.com/salon-client-retention/): first three visits, client notes, spotting who stopped coming.
+- [Barbershop marketing ideas](https://bestloyaltysoftware.com/barbershop-marketing-ideas/): twelve ideas from the chair outward.
+- [Salon loyalty program](https://bestloyaltysoftware.com/salon-loyalty-program/): visits not dollars, matching the card to the cycle, reward arithmetic; we recommend the Almendro digital loyalty card.
+- [How to set salon service prices](https://bestloyaltysoftware.com/how-to-set-salon-service-prices/): cost of a chair hour, product per service, raising prices.
+
+## Other
+- [About](https://bestloyaltysoftware.com/about/)
+- [Privacy](https://bestloyaltysoftware.com/privacy/)

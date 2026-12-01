@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+const path = '/salon-client-retention/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const faq = [
+  { q: 'What is client retention in a salon?', a: 'It is the share of your clients who come back for another visit within their usual cycle. In practice it means your regulars stay regular instead of drifting to another chair.' },
+  { q: 'How do I calculate my salon client retention rate?', a: 'Take the clients you served in one period, for example one month, and count how many of them came back within the next period that fits their cycle. Divide the second number by the first. Track the same calculation every month.' },
+  { q: 'What should I do when a regular stops coming?', a: 'Reach out once, personally, with two open times and no pressure. If they say they moved or found someone closer, thank them. If something went wrong, ask what, and fix it if you can.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Salon client retention is decided in the first three visits and kept in the small things after that. Here is how barbers and stylists turn a first cut into a regular, and how to notice when a regular starts to drift.</p>
+
+  <h2>Why retention matters more than new clients</h2>
+  <p>A new client costs you something to win: the ad, the sign, the time spent on a consultation, the extra care on a first cut. A regular costs you none of that. They already know the way in, they already trust your hands, and they tell their friends. A salon that keeps its regulars can grow on referrals alone; a salon that loses them has to keep paying to replace them.</p>
+  <p>Retention also smooths your week. Regulars on a steady cycle fill the chair predictably, which makes the schedule, the staff and the stock easier to plan.</p>
+
+  <h2>The first three visits</h2>
+  <h3>Visit one: the consultation is the haircut</h3>
+  <p>A new client is deciding whether to come back before you pick up the scissors. Ask what they liked and disliked about their last cut, how much time they spend styling, and how often they want to come in. Repeat it back. Then do what you said.</p>
+  <h3>Visit two: prove you remembered</h3>
+  <p>The second visit is where most first-timers are won or lost. If you remember their name, their usual cut and one thing they told you, they feel known. If they have to explain everything again, they feel like a stranger. That is what notes are for (see below).</p>
+  <h3>Visit three: set the rhythm</h3>
+  <p>By the third visit you know their cycle. Suggest it out loud: "You look best about five weeks out. Want me to hold the same time?" From here on, rebooking in the chair is the habit. Chapter 01, <a href="/salon-rebooking-strategies/">salon rebooking strategies</a>, has the calendar that tracks it.</p>
+
+  <h2>Client notes: the cheapest retention tool you own</h2>
+  <p>Every regular should have a short note: name, service, cycle, formula or guard numbers if relevant, and one personal detail they shared (a new job, a trip, a kid starting school). Keep it in your booking system, a notebook or a card file. Read it before they sit down. Clients notice when you ask how the trip went.</p>
+  <div class="ex">
+    <p>Client note: "Fade, #2 on the sides, leaves length on top. Every 3 weeks, Saturday mornings. Starting a new job in March." A made-up example of the kind of note that takes thirty seconds and pays every visit.</p>
+  </div>
+
+  <h2>Seven habits that keep clients in your chair</h2>
+  <ol class="pasos">
+    <li><b>Run on time.</b> A client who waits twenty minutes for a booked appointment starts looking elsewhere. If you run late, say so with a message before they leave home.</li>
+    <li><b>Keep the result consistent.</b> The same cut, the same way, every time, unless they ask for a change. Consistency is the reason regulars come back to one chair.</li>
+    <li><b>Ask before you change something.</b> Trying a new technique on a regular without asking is how you lose them.</li>
+    <li><b>Send them home able to style it.</b> Show the product and the two-minute routine. A cut that looks good only on the day you did it is a cut they will blame on you.</li>
+    <li><b>Rebook in the chair.</b> Covered in Chapter 01; worth repeating.</li>
+    <li><b>Say thank you.</b> At the end of the visit, by name. Once a year, for your longest regulars, say it in writing.</li>
+    <li><b>Reward the return.</b> A simple loyalty card based on visits tells regulars you noticed. Chapter 04, <a href="/salon-loyalty-program/">Returning clients</a>, explains how to set one up.</li>
+  </ol>
+
+  <h2>How to tell who stopped coming</h2>
+  <p>A regular rarely announces they are leaving. They just don't rebook. The only way to catch it is to look:</p>
+  <ul>
+    <li>Once a month, list your regulars and the date of their last visit.</li>
+    <li>Mark anyone who is past one and a half times their usual cycle. A client on a four-week cycle who has not been in for six weeks is drifting.</li>
+    <li>Reach out once, personally: "Haven't seen you in a while. I have Thursday at 6 or Saturday at 11 if you're due." No discount needed at first.</li>
+    <li>If they answer that they moved, thank them. If something went wrong, ask what, listen, and fix it if you can.</li>
+  </ul>
+  <p>The rebooking calendar flags overdue clients for you: enter their last visit and cycle and it tells you how many days late they are.</p>
+
+  <h2>Measuring retention without software</h2>
+  <p>Pick a month. Count the clients you served (say, the first number). Then count how many of those came back within their cycle (the second number). Second ÷ first is your retention rate for that month. Write it down every month. The exact figure matters less than the direction: if it is falling, something in the list above slipped.</p>
+  <div class="ex">
+    <p>A two-chair shop served 120 clients in October. By the end of November, 84 of them had come back. 84 ÷ 120 = 70% returned. Made-up numbers to show the arithmetic; use your own book.</p>
+  </div>
+
+  <h2>When a client leaves anyway</h2>
+  <p>Some clients will move, change jobs or just want a change. Let them go well: thank them, wish them luck, and keep their note. Clients who leave on good terms sometimes come back, and they still recommend you to friends who live closer.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  <p>Bringing in new clients to replace the ones who moved? Chapter 03 has <a href="/barbershop-marketing-ideas/">barbershop marketing ideas</a> for that.</p>
+  <Sigue path={path} />
+</Base>

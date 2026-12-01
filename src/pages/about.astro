@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, EMAIL } from '../data/site';
+const path = '/about/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs)]}>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Chair Time is a business guide for salon and barbershop owners in the U.S.: how to rebook, keep clients, market the shop, set prices and reward the clients who come back.</p>
+  <h2>Who writes it</h2>
+  <p>Chair Time is written by our Editorial team. We write for owners who still work behind the chair and read between clients, so every chapter gets to the point.</p>
+  <h2>How we choose what goes in a chapter</h2>
+  <p>Every tip has to pass one test: can a shop owner use it this week, and does it pay for the chair? When a topic depends on rules that change by state, such as licenses or taxes, we tell you where to check instead of giving a number. Start with <a href="/salon-rebooking-strategies/">rebooking</a>, then <a href="/salon-client-retention/">client retention</a> and <a href="/how-to-set-salon-service-prices/">prices</a>.</p>
+  <h2>What we recommend, and why</h2>
+  <p>Where a page recommends a product, we say so plainly and explain what it does not do. The digital loyalty card we recommend is explained in <a href="/salon-loyalty-program/">Chapter 04, Returning clients</a>. Links to it are marked as sponsored.</p>
+  <p class="propiedad"></p>
+  <h2>The company</h2>
+  <p>U.S. company.</p>
+  <h2>Contact</h2>
+  <p>Corrections, questions and ideas for a future chapter: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+  <Sigue path={path} />
+</Base>

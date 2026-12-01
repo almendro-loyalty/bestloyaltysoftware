@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+const path = '/salon-rebooking-strategies/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const ex = [
+  { n: 'Client A', s: 'Fade', w: 3, ago: 14 },
+  { n: 'Client B', s: 'Color', w: 6, ago: 35 },
+  { n: 'Client C', s: 'Trim', w: 6, ago: 7 },
+];
+const faq = [
+  { q: 'When should I rebook a client?', a: 'In the chair, before the cape comes off, while the client is looking at the result. Offer a specific day and time based on their usual cycle instead of asking if they want to book.' },
+  { q: 'How many days before the visit should I send a reminder?', a: 'Pick a lead time that gives the client room to say yes and you room to fill the slot if they say no. The calendar lets you set 3, 5, 7 or 10 days; try one and adjust.' },
+  { q: 'How do I know each client\'s cycle?', a: 'Look at their past visits in your booking history or notes. The gap they keep on their own is their natural cycle. Ask them too; many clients know when their cut starts to bother them.' },
+  { q: 'Does the calendar save my client list?', a: 'No. Everything is worked out in your browser and nothing is sent or stored. Copy or print the result if you want to keep it.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">The best salon rebooking strategy fits in one sentence: book the next visit before the client leaves the chair. Here is the six-week rebooking calendar to plan it, and the habits that make it stick.</p>
+
+  <h2>The rebooking chair calendar</h2>
+  <p>Enter when your calendar starts, how many days ahead you send reminders, and up to three clients with their last visit and how many weeks they usually go between visits. The rows below come filled with an example; replace them with your own clients.</p>
+  <form class="tool" id="rb-form" aria-label="Rebooking chair calendar">
+    <div class="top-f">
+      <div><label for="rb-start">Calendar starts</label><input id="rb-start" type="date" required /></div>
+      <div><label for="rb-lead">Reminder, days before</label>
+        <select id="rb-lead"><option value="3">3 days</option><option value="5">5 days</option><option value="7" selected>7 days</option><option value="10">10 days</option></select></div>
+    </div>
+    {ex.map((c, i) => (
+      <fieldset class="client" style="border:0;margin:0;padding-left:0;padding-right:0">
+        <legend class="who">Chair {i + 1} <small style="font-family:var(--ft);font-size:13px;color:var(--c3)">(example)</small></legend>
+        <div><label for={`rb-n${i}`}>Client</label><input id={`rb-n${i}`} value={c.n} maxlength="30" /></div>
+        <div><label for={`rb-s${i}`}>Service</label><input id={`rb-s${i}`} value={c.s} maxlength="20" /></div>
+        <div><label for={`rb-l${i}`}>Last visit</label><input id={`rb-l${i}`} type="date" data-ago={c.ago} /></div>
+        <div><label for={`rb-w${i}`}>Every … weeks</label><input id={`rb-w${i}`} type="number" inputmode="numeric" min="1" max="26" value={c.w} /></div>
+      </fieldset>
+    ))}
+    <div class="acts"><button class="btn" type="submit">Fill the chair →</button></div>
+  </form>
+
+  <div id="rb-out" aria-live="polite"></div>
+  <div class="out-acts" id="rb-acts" hidden>
+    <button class="btn sec" type="button" id="rb-copy">Copy reminder list</button>
+    <button class="btn sec" type="button" onclick="window.print()">Print</button>
+  </div>
+
+  <Transicion campaign="salon-rebooking-strategies" titulo="A reminder only works if the client still has your card" id="rb-trans" oculto>
+    <p slot="dato" class="facts" id="rb-dato"></p>
+  </Transicion>
+
+  <h2>Why rebooking beats every other marketing job</h2>
+  <p>A client who walks out without a next appointment has to decide to come back. A client who walks out booked only has to show up. Every day a chair sits empty is time you cannot sell later, so the cheapest way to fill next month is to fill it today, with the people already sitting in front of you.</p>
+  <p>Rebooking is also how you learn your real schedule. When most of next month is booked before it starts, you know which days need marketing and which days are already full.</p>
+
+  <h2>Five rebooking strategies that work at the chair</h2>
+  <h3>1. Offer a day, don't ask a question</h3>
+  <p>"Do you want to book your next one?" invites "I'll call you." Try "You're usually good for about six weeks. I have Tuesday the 14th at 5 or Saturday the 18th at 10. Which works?" A specific offer is easier to say yes to.</p>
+  <h3>2. Rebook while they're looking in the mirror</h3>
+  <p>The moment the client sees the finished cut or color is the moment they are happiest with you. Bring up the next visit then, not at the front desk while they look for their wallet.</p>
+  <h3>3. Know each client's cycle</h3>
+  <p>A fade grows out faster than a long layered cut; color has its own rhythm. Write the cycle in your notes for every regular. The calendar above uses it to work out the next visit and the reminder.</p>
+  <h3>4. Remind, then confirm</h3>
+  <p>A short message a few days before the visit protects the booking. If the client cannot make it, you find out with time to give the slot to someone else. Only message clients who agreed to hear from you.</p>
+  <h3>5. Follow up with the ones who didn't book</h3>
+  <p>Some clients will never book ahead. Put them on the calendar anyway: when their cycle comes around, send a short note with two open times. That turns a maybe into a booking more often than waiting does.</p>
+
+  <h2>Reading the calendar</h2>
+  <p>Each row is a client. The six columns are the six weeks starting on the date you chose. A <b>✂</b> marks the week their next visit is due; <b>ping</b> marks the week to send the reminder. If a client is already past due, the result says so and tells you to reach out now. Below the grid you get each client's next date and reminder date, and how many visits a year their cycle adds up to.</p>
+  <p>To see more than three clients, run the calendar again with the next three, or copy each result into your booking book. Chapter 02, <a href="/salon-client-retention/">salon client retention</a>, covers what to do with the clients the calendar shows as overdue.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  <p>Next: Chapter 04, <a href="/salon-loyalty-program/">running a salon loyalty program</a> that rewards the visits you just booked.</p>
+
+  <Sigue path={path} />
+</Base>
+
+<script>
+  import { plan, iso, fmt, parse } from '../data/rebook';
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const start = $('rb-start');
+  const today = new Date(); const t0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  if (!start.value) start.value = iso(t0);
+  for (let i = 0; i < 3; i++) { const l = $('rb-l' + i); if (!l.value) l.value = iso(parse(start.value) - +(l.dataset.ago || 0) * 86400000); }
+  let text = '';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  $('rb-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!start.value) start.value = iso(t0);
+    const lead = +($('rb-lead') as unknown as HTMLSelectElement).value;
+    const cl = [0, 1, 2].map((i) => ({ name: $('rb-n' + i).value.trim() || `Client ${i + 1}`, service: $('rb-s' + i).value.trim() || 'Visit', last: $('rb-l' + i).value, weeks: Math.min(26, Math.max(0, parseInt($('rb-w' + i).value, 10) || 0)) }));
+    const r = plan(start.value, lead, cl);
+    if (!r.rows.length) { $('rb-out').innerHTML = '<p class="facts">Add at least one client with a last visit and a number of weeks.</p>'; return; }
+    let h = `<div class="ch-cal" id="rb-cal"><p class="cap"><span>Six weeks from ${fmt(r.weekStarts[0])}</span><span>${r.inWindow} visits due</span></p><div class="ch-row"><span>Wk</span>${r.weekStarts.map((w, i) => `<i>${i + 1}<small>${fmt(w)}</small></i>`).join('')}</div>`;
+    for (const c of r.rows) h += `<div class="ch-row"><span>${esc(c.service)}<br>${esc(c.name)}</span>${c.cells.map((x) => x.cut && x.rem ? '<b class="rem">ping ✂</b>' : x.cut ? '<b class="cut">✂</b>' : x.rem ? '<b class="rem">ping</b>' : '<b></b>').join('')}</div>`;
+    h += `<p class="legend">✂ next visit due · ping send the reminder (${lead} days before)</p></div><ul class="res" id="rb-res">`;
+    text = `Rebooking calendar · six weeks from ${fmt(r.weekStarts[0])} · reminders ${lead} days before\n`;
+    for (const c of r.rows) {
+      const line = c.overdue
+        ? `${c.name} (${c.service}, every ${c.weeks} weeks): last visit ${fmt(parse(c.last))}, overdue by ${c.overdue} days. Reach out now.`
+        : c.next !== undefined
+          ? `${c.name} (${c.service}, every ${c.weeks} weeks): last visit ${fmt(parse(c.last))} → next visit ${fmt(c.next)}, reminder ${fmt(c.reminder!)}.`
+          : `${c.name} (${c.service}, every ${c.weeks} weeks): no visit due in these six weeks.`;
+      h += `<li>${esc(line)} <span class="nota">${c.perYear} visits a year on this cycle.</span></li>`;
+      text += `- ${line}\n`;
+    }
+    h += `</ul><p class="facts" id="rb-facts">On these cycles, ${r.rows.length === 1 ? 'this client adds' : `these ${r.rows.length} clients add`} up to <b>${r.perYear} visits a year</b> (52 weeks ÷ each cycle).</p>`;
+    $('rb-out').innerHTML = h;
+    $('rb-acts').hidden = false;
+    $('rb-dato').innerHTML = `${r.rows.length === 1 ? 'This client comes' : `Your ${r.rows.length} clients come`} to about ${r.perYear} visits a year if every reminder lands. A loyalty card on their phone gives each of those visits a stamp and gives you a way to reach them.`;
+    $('rb-trans').hidden = false;
+  });
+  $('rb-copy').addEventListener('click', async () => {
+    const b = $('rb-copy');
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy the list'; }
+  });
+</script>

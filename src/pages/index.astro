@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Almendro from '../components/Almendro.astro';
+import { CHAPTERS, page } from '../data/site';
+const p = page('/');
+const demo = [
+  { s: 'Fade', c: ['cut', '', '', 'rem', '', 'cut'] },
+  { s: 'Color', c: ['cut', '', '', '', 'rem', ''] },
+  { s: 'Trim', c: ['', 'cut', '', 'rem', '', 'cut'] },
+];
+---
+<Base path="/" sticky>
+  <section class="hero">
+    <h1>A salon loyalty program that fills the chair <em>every six weeks</em></h1>
+    <p class="lede">Chair Time is a business guide for salon and barbershop owners, written like a veteran barber talks shop: no fluff, and every tip pays for the chair. Five chapters, one calendar, zero theory you can't use on Tuesday.</p>
+    <div class="ch-cal" aria-label="Example of a six-week rebooking calendar">
+      <p class="cap"><span>Example · six weeks</span><span>✂ visit · ping reminder</span></p>
+      <div class="ch-row"><span>Wk</span>{[1, 2, 3, 4, 5, 6].map((n) => <i>{n}</i>)}</div>
+      {demo.map((r) => <div class="ch-row"><span>{r.s}</span>{r.c.map((x) => x === 'cut' ? <b class="cut">✂</b> : x === 'rem' ? <b class="rem">ping</b> : <b></b>)}</div>)}
+    </div>
+    <a class="btn" href="/salon-rebooking-strategies/">Book the next cut →</a>
+  </section>
+
+  <h2>The chapters</h2>
+  <ul class="chapters">
+    {CHAPTERS.map((c) => <li><span class="n">{c.no}</span><div><span class="kick">{c.k}</span><a href={c.href}>{c.t}</a><p>{c.d}</p></div></li>)}
+  </ul>
+
+  <h2>What a salon loyalty program is really for</h2>
+  <p>A chair earns money only when someone is sitting in it. A salon loyalty program, done right, is not a discount scheme; it is a way of keeping your regulars on their cycle. The client who comes every six weeks and drifts to eight has cost you a visit or two a year without either of you noticing.</p>
+  <p>That is why this guide starts with rebooking, not rewards. Book the next visit in the chair, remind the client before it, notice who stopped coming, and reward the visits that keep the chair full. The reward is the last piece, and it works best on top of the other four.</p>
+
+  <Comb no="04" />
+  <h2>Start with the one job that pays tomorrow</h2>
+  <p>If you only read one chapter this week, read <a href="/salon-rebooking-strategies/">Chapter 01 on rebooking</a> and run the calendar with your three best regulars. Then read <a href="/salon-loyalty-program/">Chapter 04, Returning clients</a>, to see how a loyalty card fits around those visits.</p>
+  <p>Setting prices for the first time, or not sure your prices still cover your costs? <a href="/how-to-set-salon-service-prices/">Chapter 05</a> walks through it with your own numbers.</p>
+
+  <Almendro campaign="home" />
+</Base>

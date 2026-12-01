@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import Almendro from '../components/Almendro.astro';
+import Transicion from '../components/Transicion.astro';
+import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/salon-loyalty-program/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const steps = [
+  { name: 'Write down the habit you want to reward', text: 'For most salons and barbershops it is simple: keep coming back on your cycle.' },
+  { name: 'Count visits, not dollars', text: 'One stamp per visit is easy to explain in the chair and fair to clients on a cheaper service.' },
+  { name: 'Match the card to the cycle', text: 'Pick a number of visits a typical regular can reach in a few months, given how often they come.' },
+  { name: 'Pick a reward that costs you little and means a lot', text: 'A free add-on, a product they already use, or a free service after the last stamp. Work out its cost to you, not its price.' },
+  { name: 'Offer it in the chair', text: 'Every client, every visit, for the first weeks. Put a sign or QR code at the front desk or by the mirror.' },
+  { name: 'Check it after three months', text: 'How many joined, how many came back, how many earned the reward. Change one thing at a time.' },
+];
+const faq = [
+  { q: 'What is the best reward for a salon loyalty program?', a: 'Something your clients already want and that costs you less than it is worth to them: an add-on service, a product they use, or a free service after a full card. Ask a few regulars before you choose.' },
+  { q: 'Should a salon loyalty program count visits or money spent?', a: 'Visits are simpler and fairer for most salons and barbershops. Counting money spent works when services vary a lot in price, but it is harder to explain and track.' },
+  { q: 'How many visits should a salon loyalty card take?', a: 'Enough that the reward is affordable, few enough that a regular can reach it in a few months. A client on a six-week cycle visits far less often than one on a two-week cycle, so the number should follow your clients\' cycles.' },
+  { q: 'Do salon clients want another app?', a: 'Most do not want to download an app for one salon. A card they save to their phone wallet, or a paper card, avoids that.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), howToLd('How to run a salon loyalty program', steps), faqLd(faq)]} sticky>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Chapter 04 is about the clients who already sit in your chair. A salon loyalty program gives them one more reason to keep their cycle, and gives you a record of who comes back. Here is how to set one up that pays for itself.</p>
+
+  <h2>What a loyalty program can and can't do</h2>
+  <p>A loyalty program will not fix a bad cut, a long wait or a rude front desk. Those are retention problems, covered in <a href="/salon-client-retention/">Chapter 02</a>. What a loyalty program does well is reward the habit you want: coming back on time. A client halfway through a card has a small, real reason to book with you instead of trying the new place down the street.</p>
+  <p>It also gives you a list. Every client on the card is a client you can name, with a record of how often they come. That list is what lets you notice who stopped coming.</p>
+
+  <h2>Visits, not dollars</h2>
+  <p>Salons and barbershops have an advantage most businesses don't: the purchase repeats on a cycle. That makes a visit-based card, one stamp per visit, the natural fit. It is easy to explain in the chair ("every visit gets a stamp, the last one's on us"), fair to clients on a cheaper service, and easy to track.</p>
+  <p>Points per dollar spent can work for salons with very different service prices, but they are harder to explain and clients rarely know their balance. Tiers and paid memberships suit salons with a large, steady base of heavy regulars; for most small shops they add work before they add clients.</p>
+
+  <h2>Match the card to the cycle</h2>
+  <p>This is where salon loyalty differs from a coffee shop card. A coffee regular may visit several times a week; a color client may come every six weeks. A card of ten visits takes a weekly client a couple of months and a six-week client more than a year. That is too far away to motivate anyone.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Client cycle</th><th>Visits in a year (52 ÷ cycle)</th><th>A card that fits</th></tr></thead>
+    <tbody>
+      <tr><td>Every 2 weeks</td><td>26</td><td>8 to 10 visits</td></tr>
+      <tr><td>Every 3 weeks</td><td>about 17</td><td>6 to 8 visits</td></tr>
+      <tr><td>Every 4 weeks</td><td>13</td><td>5 to 6 visits</td></tr>
+      <tr><td>Every 6 weeks</td><td>about 9</td><td>4 to 5 visits</td></tr>
+    </tbody>
+  </table></div>
+  <p>The visits-a-year column is arithmetic; the last column is a suggestion so a regular can finish a card in a few months. Adjust it to your own margins. The <a href="/salon-rebooking-strategies/">rebooking calendar</a> works out visits a year for each of your clients.</p>
+
+  <h2>A reward that costs little and means a lot</h2>
+  <p>Price the reward at what it costs you, not what you charge. A free beard trim costs you a few minutes of chair time; a product costs you its wholesale price. Then compare it with what the full card brings in.</p>
+  <div class="ex">
+    <p>In your currency: a cut sells for 40 and leaves 25 after product and chair costs. A card of 5 visits brings in 5 × 25 = 125 of margin. A free add-on that costs you 6 is about 5% of that. If the card keeps one client on a six-week cycle instead of drifting to eight, that is two more visits a year: 2 × 25 = 50. Made-up numbers; run yours.</p>
+  </div>
+  <p>Good rewards for salons and barbershops: an add-on (beard trim, treatment, eyebrow tidy), a retail product the client already uses, or the last visit on the house. Ask three regulars which they would want.</p>
+
+  <h2>The card itself: paper or phone</h2>
+  <p>Here is the moment of truth for most salon loyalty programs. The idea is right; the card is the weak spot.</p>
+
+  <Transicion campaign="transicion" titulo="A loyalty card that stays in the client's pocket" />
+
+  <h2>Launching it in the chair</h2>
+  <ol class="pasos">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
+  <p>The launch lives or dies in the chair. Mention the card at the end of every visit for the first weeks, right after you rebook the client. Start your best regulars with a stamp for the visit they are on, so they leave already on their way.</p>
+
+  <h2>Rules to settle before day one</h2>
+  <p>Write the answers on one card at the front desk so every barber or stylist says the same thing: Does a no-show lose a stamp? Does a retail-only visit count? Does the card expire? Can a parent and child share one? Simple answers, written once, save awkward conversations later.</p>
+
+  <h2>Checking if it works</h2>
+  <p>After three months, count three things: how many clients joined, how many came back at least once after joining, and how many finished a card. Compare your rebooking rate before and after. If many join but few finish, the card is too long for your clients' cycle. If everyone finishes in weeks, it may be too generous. Change one thing and check again in a month.</p>
+
+  <h2>The digital loyalty card we recommend</h2>
+  <Almendro campaign="transicion" ampliada />
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  <Sigue path={path} />
+</Base>

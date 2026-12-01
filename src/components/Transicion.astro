@@ -1,0 +1,24 @@
+---
+import { almendroUrl } from '../data/site';
+interface Props { campaign: string; titulo: string; id?: string; oculto?: boolean }
+const { campaign, titulo, id = 'transicion', oculto = false } = Astro.props;
+---
+<section class="trans" id={id} aria-labelledby={`${id}-h`} hidden={oculto}>
+  <slot name="dato" />
+  <h2 id={`${id}-h`}>{titulo}</h2>
+  <ul class="malo">
+    <li><b>A paper card gets lost:</b> it stays in another wallet and your customer starts over.</li>
+    <li><b>It gets damaged:</b> wet, folded, the stamp fades.</li>
+    <li><b>It gets copied:</b> anyone can find a similar stamp.</li>
+    <li><b>It leaves you no data:</b> you don't know who comes back or who to reach out to.</li>
+  </ul>
+  <p class="trans-b">A digital card doesn't have those problems.</p>
+  <ul class="bueno">
+    <li>It lives on your customer's phone: Apple Wallet or Google Wallet, no app to download.</li>
+    <li>You stamp it with one tap.</li>
+    <li>You see who comes back and who stopped coming.</li>
+    <li>You send a notification when you want them back.</li>
+  </ul>
+  <a class="btn grande" href={almendroUrl(campaign)} rel="sponsored noopener">Create your digital card · 7 days free →</a>
+  <p class="nota">Less than $1 a day. No credit card.</p>
+</section>

@@ -1,0 +1,6 @@
+---
+// Firma: comb-ruler numbering along the edge «Chapter 04 — cut here»
+interface Props { no: string; sec?: string }
+const { no } = Astro.props;
+---
+<div class="comb-edge" aria-hidden="true"><span class="ch-tag">Chapter {no} — cut here</span></div>

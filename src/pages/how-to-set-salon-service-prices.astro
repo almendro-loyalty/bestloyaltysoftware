@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+const path = '/how-to-set-salon-service-prices/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const steps = [
+  { name: 'Add up a month of fixed costs', text: 'Rent, utilities, insurance, software, equipment payments, your own pay and any staff pay that does not depend on services.' },
+  { name: 'Count the hours you can actually sell', text: 'Open hours per chair in a month, minus breaks, cleaning and the gaps you usually have.' },
+  { name: 'Work out the cost of one hour in the chair', text: 'Divide the month of fixed costs by the sellable hours.' },
+  { name: 'Add the product cost of each service', text: 'Color, developer, treatments, disposables: what each service uses.' },
+  { name: 'Add your profit', text: 'Decide what you want left over after costs, as an amount or a share of the price.' },
+  { name: 'Compare and round', text: 'Look at what similar shops nearby charge, then set a round price you can say with confidence.' },
+];
+const faq = [
+  { q: 'Should I price by time or by service?', a: 'Most salons show a price per service, but you should calculate it from time. A service that takes twice as long needs to bring in roughly twice the chair cost, plus its product.' },
+  { q: 'How often should I raise my prices?', a: 'Review them at least once a year and whenever your costs change. Small, regular increases are easier for clients than a large jump after years without one.' },
+  { q: 'Should I match the cheapest shop near me?', a: 'No. Know what nearby shops charge, but set your price from your own costs. Matching a lower price that does not cover your chair loses money on every client.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), howToLd('How to set salon service prices', steps), faqLd(faq)]}>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Most salon prices are copied from the shop down the street. Here is how to set salon service prices from your own numbers instead, so every service pays for the time it spends in the chair.</p>
+
+  <h2>The idea: your chair has an hourly cost</h2>
+  <p>Every hour your chair is open costs you money, whether someone is in it or not: rent, power, insurance, equipment, your own pay. A service price has to cover its share of that hour, plus the product it uses, plus something left over. If it doesn't, the busier you get, the more you lose.</p>
+
+  <h2>Step by step</h2>
+  <ol class="pasos">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
+
+  <div class="ex">
+    <p>In your currency, a one-chair shop: fixed costs of 6,000 a month. Open 160 hours a month, of which about 120 can be sold after breaks, cleaning and gaps. Cost of one chair hour: 6,000 ÷ 120 = 50.</p>
+    <p>A 45-minute cut uses 0.75 hours: 0.75 × 50 = 37.50 of chair cost, plus 1.50 of product = 39 total cost. To keep 15 on top, the price is 54; round to 55.</p>
+    <p>A 2-hour color: 2 × 50 = 100 of chair cost, plus 25 of product = 125. With 35 on top, 160. All numbers are made up to show the arithmetic.</p>
+  </div>
+
+  <h2>The numbers people forget</h2>
+  <ul>
+    <li><b>Your own pay.</b> If you don't put it in fixed costs, your prices only work while you work for free.</li>
+    <li><b>Empty time.</b> Nobody sells every open hour. Count the hours you really fill, not the hours on the door.</li>
+    <li><b>Card fees and taxes.</b> Ask your accountant how to include payment fees and sales tax in your numbers for your state.</li>
+    <li><b>Commission or chair rent.</b> If barbers or stylists work on commission or rent a chair, that changes who carries which cost. Work it out per arrangement.</li>
+  </ul>
+
+  <h2>Looking at nearby prices</h2>
+  <p>Your own numbers set the floor; the market tells you how far above it you can go. Note what a few nearby shops with a similar look and level charge for the same services. If your calculated price is well below theirs, you may be underpricing your work. If it is well above, look first at your costs and your sellable hours before you lower anything.</p>
+
+  <h2>Add-ons, packages and the long services</h2>
+  <p>Use the same arithmetic for everything on your menu. An add-on such as a beard trim or a treatment is priced from the minutes it adds plus its product, which often makes it the most profitable line on the menu because the client is already in the chair. Packages (cut and beard, color and treatment) can carry a small saving for the client as long as the total still covers the chair time of both services. Long services deserve special care: a service that blocks the chair for three hours has to cover three hours of chair cost, even if part of it is processing time, unless you can truly fit another client in during that time.</p>
+  <p>Write each service on one line with its minutes, its product cost and its price. Read the list once a year. Any line where price minus product is less than the chair cost of its minutes is losing you money.</p>
+
+  <h2>Raising prices without losing regulars</h2>
+  <p>Costs go up; prices have to follow. A few habits make it easier:</p>
+  <ul>
+    <li>Review prices once a year on a fixed month, so clients expect it.</li>
+    <li>Tell regulars a few weeks ahead, in person or with a short note.</li>
+    <li>Keep the increase small and regular rather than large and rare.</li>
+    <li>Be confident. Explain once, briefly, and don't apologize.</li>
+  </ul>
+  <p>Regulars who feel valued accept a fair increase far more easily. That is one more reason to look after them: see <a href="/salon-client-retention/">Chapter 02</a> and the loyalty card in <a href="/salon-loyalty-program/">Chapter 04</a>, whose reward you should price at your cost, not at your new price.</p>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  <p>Once your prices are set, fill the hours you counted: <a href="/salon-rebooking-strategies/">Chapter 01, rebooking</a>.</p>
+  <Sigue path={path} />
+</Base>

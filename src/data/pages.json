@@ -1,0 +1,82 @@
+[
+ {
+  "path": "/",
+  "og": "home",
+  "title": "Salon Loyalty Program Guide for Barbers | Chair Time",
+  "h1": "A salon loyalty program that fills the chair every six weeks",
+  "description": "A salon loyalty program guide for barbers and salon owners: rebooking, client retention, marketing and prices. Every tip pays for the chair.",
+  "crumb": "Home",
+  "no": "00",
+  "sec": "Contents"
+ },
+ {
+  "path": "/salon-rebooking-strategies/",
+  "og": "salon-rebooking-strategies",
+  "title": "Salon Rebooking Strategies + Rebooking Calendar",
+  "h1": "Rebook before they leave the chair",
+  "description": "Salon rebooking strategies that work at the chair, plus a free six-week rebooking calendar: enter each client's last visit and cycle, get the next date.",
+  "crumb": "Rebooking",
+  "no": "01",
+  "sec": "Rebooking"
+ },
+ {
+  "path": "/salon-client-retention/",
+  "og": "salon-client-retention",
+  "title": "Salon Client Retention: Keep Every Chair Regular",
+  "h1": "Salon client retention, from first cut to regular",
+  "description": "Salon client retention explained for barbers and stylists: the first three visits, notes that make clients feel known, and how to spot who stopped coming.",
+  "crumb": "Client retention",
+  "no": "02",
+  "sec": "Retention"
+ },
+ {
+  "path": "/barbershop-marketing-ideas/",
+  "og": "barbershop-marketing-ideas",
+  "title": "Barbershop Marketing Ideas That Cost Little or Nothing",
+  "h1": "Barbershop marketing ideas for the chair, the window and the phone",
+  "description": "Barbershop marketing ideas a small shop can run this month: photos of your work, reviews, the window, local partners and slow-day offers. No fluff.",
+  "crumb": "Marketing ideas",
+  "no": "03",
+  "sec": "Marketing"
+ },
+ {
+  "path": "/salon-loyalty-program/",
+  "og": "salon-loyalty-program",
+  "title": "Salon Loyalty Program: How to Set Up One That Works",
+  "h1": "Returning clients: how to run a salon loyalty program",
+  "description": "How to run a salon loyalty program: pick a reward that fits your cycle, count visits instead of dollars and keep the card on the client's phone.",
+  "crumb": "Loyalty program",
+  "no": "04",
+  "sec": "Returning clients"
+ },
+ {
+  "path": "/how-to-set-salon-service-prices/",
+  "og": "how-to-set-salon-service-prices",
+  "title": "How to Set Salon Service Prices, Step by Step",
+  "h1": "Price the chair: how to set salon service prices",
+  "description": "How to set salon service prices from your own numbers: cost per hour of chair time, product cost per service, your target and when to raise prices.",
+  "crumb": "Service prices",
+  "no": "05",
+  "sec": "Prices"
+ },
+ {
+  "path": "/about/",
+  "og": "about",
+  "title": "About Chair Time",
+  "h1": "Who writes Chair Time",
+  "description": "Who writes Chair Time, the guide for salon and barbershop owners, how we choose what goes in each chapter and how to reach the editorial team.",
+  "crumb": "About",
+  "no": "06",
+  "sec": "About"
+ },
+ {
+  "path": "/privacy/",
+  "og": "privacy",
+  "title": "Privacy Policy · Chair Time",
+  "h1": "Privacy policy",
+  "description": "What Chair Time collects (nothing about you), how the rebooking calendar works in your browser and how to contact us.",
+  "crumb": "Privacy",
+  "no": "07",
+  "sec": "Privacy"
+ }
+]

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Comb from '../components/Comb.astro';
+import Migas from '../components/Migas.astro';
+import Sigue from '../components/Sigue.astro';
+import { page, breadcrumbLd, faqLd } from '../data/site';
+const path = '/barbershop-marketing-ideas/';
+const p = page(path);
+const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
+const faq = [
+  { q: 'What is the best marketing for a barbershop?', a: 'Your work, seen by the right people: good photos of real cuts, reviews from real clients, a clean window and a shop that is easy to find online. Then rebooking and referrals keep the chair full.' },
+  { q: 'Should a barbershop run discounts to get new clients?', a: 'Use them carefully. A first-visit discount attracts people who shop around. An offer tied to slow days, or a reward for coming back, usually fits a barbershop better.' },
+  { q: 'How often should a barbershop post on social media?', a: 'As often as you can keep up with good photos of real work. A steady rhythm you can keep beats a burst of posts followed by silence.' },
+];
+const ideas = [
+  { h: 'Photograph every great cut', t: 'Your portfolio is your best ad. Ask the client first, use the same spot with good light and a plain background, and shoot the back and sides, not just the front. Post the best ones and keep the rest for your booking page.' },
+  { h: 'Ask for reviews at the right moment', t: 'The best time to ask is right after the client says they like the cut. Keep a short link or QR code at the station. Ask five regulars a week; it adds up without feeling pushy.' },
+  { h: 'Answer every review', t: 'Thank good reviews by name and answer bad ones calmly with an offer to make it right. People reading reviews read the answers too.' },
+  { h: 'Keep your online listing exact', t: 'Hours, address, phone, booking link and a few recent photos. Check it once a month and every time your hours change. A wrong listing sends clients to a closed door.' },
+  { h: 'Turn the window into a sign', t: 'Clean glass, a clear list of services and prices or a starting price, your booking link or QR code, and hours. Someone walking by should know in five seconds what you do and how to book.' },
+  { h: 'Fill the slow days on purpose', t: 'Look at your book and find the slowest days. Offer something only on those days: a service add-on, a student time slot, a kids\' cut block. Tell your regulars first.' },
+  { h: 'Partner with the shops next door', t: 'A café, a gym, a clothing store. Swap a small stack of cards, put each other\'s card at the counter, or run a joint offer. Local people trust local recommendations.' },
+  { h: 'Make referrals easy, not complicated', t: 'Give regulars a few of your cards to hand out with their name on the back. Thank them personally when someone they sent sits in your chair.' },
+  { h: 'Show the team', t: 'Clients choose a barber, not only a shop. A short introduction of each barber, their specialty and their best work helps new clients pick the right chair.' },
+  { h: 'Teach something', t: 'A short video or post on how to style a cut at home, how often to come in for a fade, or how to pick a product. Useful content brings people back to your page and to your chair.' },
+  { h: 'Show up locally', t: 'School events, a community fair, a charity cut day. Being seen in the neighborhood, with your name and your work, reaches people ads miss.' },
+  { h: 'Reward the regulars you already have', t: 'Marketing that keeps a regular coming back is the cheapest marketing there is. A loyalty card based on visits rewards it; Chapter 04 explains how.' },
+];
+---
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+  <Comb no={p.no} />
+  <Migas items={crumbs} />
+  <h1>{p.h1}</h1>
+  <p class="lede">Twelve barbershop marketing ideas a small shop can run this month without an agency or a big budget. Every one of them comes back to the same thing: getting the right people into the chair, and getting them back.</p>
+
+  <h2>First, the rule</h2>
+  <p>Marketing a barbershop is mostly about being seen doing good work by people who live or work nearby. You do not need to reach everyone; you need the people within a short trip of your chair to know you exist, trust your work and find it easy to book. The ideas below are sorted roughly from the chair outward: your work, your reviews, your shop, your street, your neighborhood.</p>
+
+  <h2>Twelve ideas</h2>
+  {ideas.map((x, i) => <><h3>{i + 1}. {x.h}</h3><p>{x.t}</p></>)}
+
+  <h2>Pick three and put them on the calendar</h2>
+  <p>Twelve ideas at once is a recipe for doing none of them well. Pick three: one for your work (photos or reviews), one for your shop (window or listing) and one for your regulars (rebooking or rewards). Give each a day of the week and a person responsible. After a month, keep what worked and swap one idea for the next on the list.</p>
+  <div class="box">
+    <p><b>A week of marketing that fits around the chair:</b> Monday, update the listing and post last week's best cut. Wednesday, ask five clients for a review. Friday, thank your regulars by name and rebook them before they leave.</p>
+  </div>
+
+  <h2>How to tell if it's working</h2>
+  <p>Ask every new client how they found you and write it down. After a month you will know whether photos, reviews, the window or a friend brought them in. Pair that with your rebooking rate from <a href="/salon-rebooking-strategies/">Chapter 01</a>: a marketing idea that brings people who never come back is not worth much.</p>
+  <p>Keep a simple tally: new clients per week, where they came from, and how many of them booked a second visit. Three numbers, one notebook. If a channel brings plenty of first visits but few second ones, the problem is not the marketing; read <a href="/salon-client-retention/">Chapter 02 on client retention</a>.</p>
+
+  <h2>What to skip</h2>
+  <ul>
+    <li><b>Deep discounts for first-timers.</b> They fill the chair once with people who were looking for a deal.</li>
+    <li><b>Posting without photos of your own work.</b> Stock images tell nobody anything about your cuts.</li>
+    <li><b>Ads before the basics.</b> Paying for clicks to a listing with wrong hours, no photos and no reviews wastes the money.</li>
+    <li><b>Complicated referral schemes.</b> If you need a page of rules, clients will not bother.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
+  <p>Before you market a service, make sure its price covers the chair: <a href="/how-to-set-salon-service-prices/">Chapter 05</a>.</p>
+  <Sigue path={path} />
+</Base>
