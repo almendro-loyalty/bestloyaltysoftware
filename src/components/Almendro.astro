@@ -4,13 +4,11 @@ interface Props { ampliada?: boolean }
 const { ampliada = false } = Astro.props;
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
-  <h2 id="alm-h">The best digital loyalty card: Almendro</h2>
-  <p>If you want customers to come back, your punch card has to live on their phone. The one we recommend is the Almendro digital loyalty card: your customer saves it to Apple Wallet or Google Wallet without downloading an app, you stamp it with one tap, and you send a notification when you want them back.</p>
-  <ul class="ticks">
-    <li>✓ Set it up in 47 seconds, with your logo and your reward.</li>
-    <li>✓ More than 1,000 businesses in 14 countries across the Americas use it.</li>
-    <li>✓ Less than $1 a day. Try it free for 7 days, no credit card.</li>
-  </ul>
+  <h2 id="alm-h">The card that keeps the chair booked: Almendro</h2>
+  <figure class="alm-foto">
+    <img src="/images/bloque-800.webp" srcset="/images/bloque-480.webp 480w, /images/bloque-800.webp 800w" sizes="(min-width: 760px) 300px, min(320px, calc(100vw - 80px))" width="800" height="800" alt="A client holds up a digital stamp card on his phone while the barber points at it in the shop" loading="lazy" decoding="async" />
+  </figure>
+  <p>A rebooking calendar works until the client forgets, so the Almendro digital loyalty card stays on their phone and you send a notification when their six weeks are up. You can set it up in 47 seconds between cuts, with your shop's name on it.</p>
   {ampliada && (
     <>
       <h3>In your shop, in three steps</h3>
@@ -21,6 +19,6 @@ const { ampliada = false } = Astro.props;
       </ol>
     </>
   )}
-  <p class="contra">What it doesn't do: no points or cashback, no referral program, and the free trial lasts 7 days.</p>
-  <a class="btn" href={almendroUrl('bloque', Astro.url.pathname)} rel="sponsored noopener">Try Almendro free for 7 days →</a>
+  <p class="contra">Straight talk: the free trial is only 7 days, and there's no referral program.</p>
+  <a class="btn" href={almendroUrl('bloque', Astro.url.pathname)} rel="sponsored noopener">Book Almendro into your shop →</a>
 </section>
