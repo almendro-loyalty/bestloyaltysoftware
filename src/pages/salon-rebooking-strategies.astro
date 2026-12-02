@@ -20,7 +20,7 @@ const faq = [
   { q: 'Does the calendar save my client list?', a: 'No. Everything is worked out in your browser and nothing is sent or stored. Copy or print the result if you want to keep it.' },
 ];
 ---
-<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]}>
+<Base path={path} ld={[breadcrumbLd(crumbs), faqLd(faq)]} sticky>
   <Comb no={p.no} />
   <Migas items={crumbs} />
   <h1>{p.h1}</h1>
@@ -28,6 +28,7 @@ const faq = [
 
   <h2>The rebooking chair calendar</h2>
   <p>Enter when your calendar starts, how many days ahead you send reminders, and up to three clients with their last visit and how many weeks they usually go between visits. The rows below come filled with an example; replace them with your own clients.</p>
+  <p class="pasos-l"><span><b>1</b> Add your clients ·</span> <span><b>2</b> Set the reminder ·</span> <span><b>3</b> Print the calendar</span></p>
   <form class="tool" id="rb-form" aria-label="Rebooking chair calendar">
     <div class="top-f">
       <div><label for="rb-start">Calendar starts</label><input id="rb-start" type="date" required /></div>
@@ -52,7 +53,7 @@ const faq = [
     <button class="btn sec" type="button" onclick="window.print()">Print</button>
   </div>
 
-  <Transicion campaign="salon-rebooking-strategies" titulo="A reminder only works if the client still has your card" id="rb-trans" oculto>
+  <Transicion titulo="A reminder only works if the client still has your card" id="rb-trans" oculto>
     <p slot="dato" class="facts" id="rb-dato"></p>
   </Transicion>
 
@@ -117,6 +118,7 @@ const faq = [
     $('rb-acts').hidden = false;
     $('rb-dato').innerHTML = `${r.rows.length === 1 ? 'This client comes' : `Your ${r.rows.length} clients come`} to about ${r.perYear} visits a year if every reminder lands. A loyalty card on their phone gives each of those visits a stamp and gives you a way to reach them.`;
     $('rb-trans').hidden = false;
+    document.dispatchEvent(new CustomEvent('alm:resultado'));
   });
   $('rb-copy').addEventListener('click', async () => {
     const b = $('rb-copy');

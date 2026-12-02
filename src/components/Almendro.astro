@@ -1,7 +1,7 @@
 ---
 import { almendroUrl } from '../data/site';
-interface Props { campaign: string; ampliada?: boolean }
-const { campaign, ampliada = false } = Astro.props;
+interface Props { ampliada?: boolean }
+const { ampliada = false } = Astro.props;
 ---
 <section class="alm" id="almendro" aria-labelledby="alm-h">
   <h2 id="alm-h">The best digital loyalty card: Almendro</h2>
@@ -22,5 +22,5 @@ const { campaign, ampliada = false } = Astro.props;
     </>
   )}
   <p class="contra">What it doesn't do: no points or cashback, no referral program, and the free trial lasts 7 days.</p>
-  <a class="btn" href={almendroUrl(campaign)} rel="sponsored noopener">Try Almendro free for 7 days →</a>
+  <a class="btn" href={almendroUrl('bloque', Astro.url.pathname)} rel="sponsored noopener">Try Almendro free for 7 days →</a>
 </section>

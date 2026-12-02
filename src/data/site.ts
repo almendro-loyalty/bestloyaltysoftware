@@ -4,8 +4,10 @@ export const SITE = 'https://bestloyaltysoftware.com';
 export const DOMINIO = 'bestloyaltysoftware.com';
 export const NOMBRE = 'Chair Time';
 export const EMAIL = 'hello@bestloyaltysoftware.com';
-export const almendroUrl = (campaign: string) =>
-  `https://merchant.almendroapp.com/business/sign_up?utm_source=bestloyaltysoftware.com&utm_medium=referral&utm_campaign=${campaign}`;
+// UTM (D7): utm_campaign = <lugar>__<ruta>. lugar: bloque | transicion | barra | guia. ruta: slug de la página («home» para «/»).
+export const ruta = (path: string) => path.replace(/^\/+|\/+$/g, '') || 'home';
+export const almendroUrl = (lugar: 'bloque' | 'transicion' | 'barra' | 'guia', path: string) =>
+  `https://merchant.almendroapp.com/business/sign_up?utm_source=bestloyaltysoftware.com&utm_medium=referral&utm_campaign=${lugar}__${ruta(path)}`;
 
 export const page = (path: string) => {
   const p = PAGES.find((x) => x.path === path);

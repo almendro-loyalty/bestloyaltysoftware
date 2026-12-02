@@ -61,7 +61,7 @@ const faq = [
   <h2>The card itself: paper or phone</h2>
   <p>Here is the moment of truth for most salon loyalty programs. The idea is right; the card is the weak spot.</p>
 
-  <Transicion campaign="transicion" titulo="A loyalty card that stays in the client's pocket" />
+  <Transicion titulo="A loyalty card that stays in the client's pocket" />
 
   <h2>Launching it in the chair</h2>
   <ol class="pasos">{steps.map((s) => <li><b>{s.name}.</b> {s.text}</li>)}</ol>
@@ -74,7 +74,7 @@ const faq = [
   <p>After three months, count three things: how many clients joined, how many came back at least once after joining, and how many finished a card. Compare your rebooking rate before and after. If many join but few finish, the card is too long for your clients' cycle. If everyone finishes in weeks, it may be too generous. Change one thing and check again in a month.</p>
 
   <h2>The digital loyalty card we recommend</h2>
-  <Almendro campaign="transicion" ampliada />
+  <Almendro ampliada />
 
   <h2>Questions</h2>
   <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>

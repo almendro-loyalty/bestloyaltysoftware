@@ -13,14 +13,18 @@ const demo = [
 <Base path="/" sticky>
   <section class="hero">
     <h1>A salon loyalty program that fills the chair <em>every six weeks</em></h1>
-    <p class="lede">Chair Time is a business guide for salon and barbershop owners, written like a veteran barber talks shop: no fluff, and every tip pays for the chair. Five chapters, one calendar, zero theory you can't use on Tuesday.</p>
-    <div class="ch-cal" aria-label="Example of a six-week rebooking calendar">
+    <p class="frase">Plan each client's next visit before they leave the chair.</p>
+    <a class="btn btn-heroe" href="/salon-rebooking-strategies/">Open the rebooking calendar</a>
+    <p class="pasos-l"><span><b>1</b> Add your clients ·</span> <span><b>2</b> Set the reminder ·</span> <span><b>3</b> Print the calendar</span></p>
+    <a class="ch-cal" href="/salon-rebooking-strategies/" aria-label="Example of a six-week rebooking calendar: open the rebooking calendar">
       <p class="cap"><span>Example · six weeks</span><span>✂ visit · ping reminder</span></p>
       <div class="ch-row"><span>Wk</span>{[1, 2, 3, 4, 5, 6].map((n) => <i>{n}</i>)}</div>
       {demo.map((r) => <div class="ch-row"><span>{r.s}</span>{r.c.map((x) => x === 'cut' ? <b class="cut">✂</b> : x === 'rem' ? <b class="rem">ping</b> : <b></b>)}</div>)}
-    </div>
-    <a class="btn" href="/salon-rebooking-strategies/">Book the next cut →</a>
+    </a>
   </section>
+
+  <p class="lede lede-home">Chair Time is a business guide for salon and barbershop owners, written like a veteran barber talks shop: no fluff, and every tip pays for the chair. Five chapters, one calendar, zero theory you can't use on Tuesday.</p>
+  <p><a href="/salon-rebooking-strategies/">Book the next cut →</a></p>
 
   <h2>The chapters</h2>
   <ul class="chapters">
@@ -36,5 +40,5 @@ const demo = [
   <p>If you only read one chapter this week, read <a href="/salon-rebooking-strategies/">Chapter 01 on rebooking</a> and run the calendar with your three best regulars. Then read <a href="/salon-loyalty-program/">Chapter 04, Returning clients</a>, to see how a loyalty card fits around those visits.</p>
   <p>Setting prices for the first time, or not sure your prices still cover your costs? <a href="/how-to-set-salon-service-prices/">Chapter 05</a> walks through it with your own numbers.</p>
 
-  <Almendro campaign="home" />
+  <Almendro />
 </Base>
