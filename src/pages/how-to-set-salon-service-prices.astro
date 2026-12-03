@@ -4,6 +4,7 @@ import Comb from '../components/Comb.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { page, breadcrumbLd, faqLd, howToLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/how-to-set-salon-service-prices/';
 const p = page(path);
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
@@ -67,5 +68,6 @@ const faq = [
   <h2>Questions</h2>
   <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
   <p>Once your prices are set, fill the hours you counted: <a href="/salon-rebooking-strategies/">Chapter 01, rebooking</a>.</p>
+  <BloqueGuia tema="A fair prices list" ruta="/how-to-set-salon-service-prices/" />
   <Sigue path={path} />
 </Base>

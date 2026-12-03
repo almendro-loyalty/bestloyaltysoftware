@@ -4,6 +4,7 @@ import Comb from '../components/Comb.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { page, breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/barbershop-marketing-ideas/';
 const p = page(path);
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
@@ -60,5 +61,6 @@ const ideas = [
   <h2>Questions</h2>
   <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
   <p>Before you market a service, make sure its price covers the chair: <a href="/how-to-set-salon-service-prices/">Chapter 05</a>.</p>
+  <BloqueGuia tema="Good barbershop marketing" ruta="/barbershop-marketing-ideas/" />
   <Sigue path={path} />
 </Base>

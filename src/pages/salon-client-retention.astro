@@ -4,6 +4,7 @@ import Comb from '../components/Comb.astro';
 import Migas from '../components/Migas.astro';
 import Sigue from '../components/Sigue.astro';
 import { page, breadcrumbLd, faqLd } from '../data/site';
+import BloqueGuia from '../components/BloqueGuia.astro';
 const path = '/salon-client-retention/';
 const p = page(path);
 const crumbs = [{ name: 'Home', path: '/' }, { name: p.crumb, path }];
@@ -73,5 +74,6 @@ const faq = [
   <h2>Questions</h2>
   <dl class="faq">{faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl>
   <p>Bringing in new clients to replace the ones who moved? Chapter 03 has <a href="/barbershop-marketing-ideas/">barbershop marketing ideas</a> for that.</p>
+  <BloqueGuia tema="A first great visit" ruta="/salon-client-retention/" />
   <Sigue path={path} />
 </Base>
